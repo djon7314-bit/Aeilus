@@ -365,7 +365,7 @@
 
     /* Featured */
     .lp-featured { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 520px; background: var(--espresso); }
-    .lp-featured__image { background-size: cover; background-position: center 30%; min-height: 360px; }
+    .lp-featured__image { filter: grayscale(100%); background-size: cover; background-position: center 30%; min-height: 360px; }
     .lp-featured__body { position: relative; padding: clamp(40px, 6vw, 88px); display: flex; flex-direction: column; justify-content: center; color: var(--moon); background: linear-gradient(160deg, var(--espresso) 0%, var(--earth) 100%); }
     .lp-featured__body::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.06), transparent 35%); pointer-events: none; }
     .lp-kicker { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dune-light); margin-bottom: 1rem; }
