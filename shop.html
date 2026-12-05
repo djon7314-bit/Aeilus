@@ -127,8 +127,23 @@
     }
     .product-card__link:hover { opacity: 0.65; }
 
+    /* Odd card out: spans the full row, image beside text */
+    .product-card--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      column-gap: var(--spacing-lg);
+      align-items: center;
+    }
+    .product-card--wide .product-card__image { margin-bottom: 0; }
+    .product-card--wide .product-card__body { display: flex; flex-direction: column; }
+    .product-card--wide .product-card__image a { display: block; width: 100%; height: 100%; }
+    .product-card--wide .product-card__note { flex-grow: 0; }
+
     @media (max-width: 640px) {
       .products-grid { grid-template-columns: 1fr; }
+      .product-card--wide { display: flex; flex-direction: column; }
+      .product-card--wide .product-card__image { margin-bottom: var(--spacing-md); }
     }
   </style>
 </head>
@@ -170,7 +185,7 @@
       <div class="essentials-intro reveal">
         <p class="section-label">Curated, Not Cataloged</p>
         <h1 class="section-title">The Essentials</h1>
-        <p class="section-intro">Ten things. That's it. Not because there's nothing else worth having — but because a page of fifty options isn't a recommendation, it's a catalog. Everything here earned its spot: two picks per pillar, a real range of price points, and if I've actually used it myself, I'll tell you.</p>
+        <p class="section-intro">Not a catalog. Not fifty options. Everything here earned its spot — a real range of price points, and if I've actually used it myself, I'll tell you.</p>
         <div class="essentials-intro__note">
           <p><strong>A note on how this works.</strong> Everything here is organized by pillar — the five areas Aeilus is built around. Some links are affiliate links, which means Aeilus earns a small commission if you purchase through them at no extra cost to you. That never influences what makes the list. If I wouldn't buy it myself, it won't be here. The standard is simple: <strong>who makes the best version of this?</strong> That's the only question that matters.</p>
         </div>
@@ -204,6 +219,19 @@
             <p class="product-card__price">$34.99</p>
             <p class="product-card__note">A caffeine-free nootropic built for fast-acting and sustained energy — up to six hours, no crash. Vegan, shelf-stable, one capsule a day.</p>
             <a href="https://amzn.to/4wkhDx8" class="product-card__link" target="_blank" rel="noopener">Shop Seed</a>
+          </div>
+          <div class="product-card product-card--wide reveal">
+            <div class="product-card__image">
+              <a href="https://link.amazon/B0djrAZMD" target="_blank" rel="noopener" aria-label="Shop the Lumi Luxury Aroma Set on Amazon">
+                <img src="images/lumi-aroma-set.jpg" alt="Lumi Luxury Aroma Set in Bamboo Forest — reed diffuser, wood-wick candle and room spray in a black gift box" loading="lazy" />
+              </a>
+            </div>
+            <div class="product-card__body">
+            <h3 class="product-card__name">Lumi Luxury Aroma Set — Bamboo Forest</h3>
+            <p class="product-card__price">$34.99</p>
+            <p class="product-card__note">A reed diffuser, a wood-wick candle and a room spray in one black box. Fresh and green rather than sweet. Light the candle, put the phone down, and let the room tell you the day is over.</p>
+            <a href="https://link.amazon/B0djrAZMD" class="product-card__link" target="_blank" rel="noopener">Shop the Scent</a>
+            </div>
           </div>
         </div>
       </div>
