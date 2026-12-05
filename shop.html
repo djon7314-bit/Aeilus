@@ -21,12 +21,17 @@
       line-height: 1.95;
       margin-top: var(--spacing-md);
       padding: var(--spacing-md);
-      background: var(--moon-light);
-      border-left: 4px solid var(--dune-dark);
-      box-shadow: 0 2px 12px rgba(74,37,16,0.07);
+      color: #E3D3BE;
+      background: linear-gradient(160deg, var(--earth) 0%, #3a1d0c 100%);
+      border-left: 4px solid var(--dune);
+      border-radius: 0 6px 6px 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 18px rgba(44,26,14,0.18);
       text-align: left;
+      position: relative;
+      overflow: hidden;
     }
-    .essentials-intro__note strong { color: var(--text); font-weight: 500; }
+    .essentials-intro__note::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.08), transparent 40%); pointer-events: none; }
+    .essentials-intro__note strong { color: var(--moon-light); font-weight: 500; }
 
     /* === PILLAR SECTION === */
     .pillar-section {
@@ -58,17 +63,20 @@
     }
 
     /* === PRODUCT GRID === */
+    .products-section { padding: var(--spacing-lg) 0 var(--spacing-xl); }
     .products-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-lg);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--spacing-lg) 2rem;
     }
+    .product-card__pillar { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--dune-dark); font-weight: 600; margin-bottom: 0.5rem; }
 
     .product-card {
       display: flex;
       flex-direction: column;
     }
     .product-card__image {
+      display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
       background: var(--moon-deep);
@@ -99,7 +107,8 @@
       font-size: 1.2rem;
       font-weight: 400;
       color: var(--espresso);
-      margin-bottom: 0.25rem;
+      line-height: 1.35;
+      margin-bottom: 0.35rem;
     }
     .product-card__price {
       font-size: 0.88rem;
@@ -127,6 +136,10 @@
     }
     .product-card__link:hover { opacity: 0.65; }
 
+
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 640px) {
       .products-grid { grid-template-columns: 1fr; }
     }
@@ -166,178 +179,165 @@
   <main>
 
     <!-- PAGE HEADER -->
-    <section style="padding-top: var(--spacing-xl); padding-bottom: 0;">
+    <section style="padding-top: 0; padding-bottom: 0;">
       <div class="essentials-intro reveal">
         <p class="section-label">Curated, Not Cataloged</p>
         <h1 class="section-title">The Essentials</h1>
-        <p class="section-intro">Ten things. That's it. Not because there's nothing else worth having — but because a page of fifty options isn't a recommendation, it's a catalog. Everything here earned its spot: two picks per pillar, a real range of price points, and if I've actually used it myself, I'll tell you.</p>
+        <p class="section-intro">Not a catalog. Not fifty options. Everything here earned its spot — a real range of price points, and if I've actually used it myself, I'll tell you.</p>
         <div class="essentials-intro__note">
-          <p><strong>A note on how this works.</strong> Everything here is organized by pillar — the five areas Aeilus is built around. Some links are affiliate links, which means Aeilus earns a small commission if you purchase through them at no extra cost to you. That never influences what makes the list. If I wouldn't buy it myself, it won't be here. The standard is simple: <strong>who makes the best version of this?</strong> That's the only question that matters.</p>
+          <p><strong>A note on how this works.</strong> Each pick is tagged with its pillar — the five areas Aeilus is built around. Some links are affiliate links, which means Aeilus earns a small commission if you purchase through them at no extra cost to you. That never influences what makes the list. If I wouldn't buy it myself, it won't be here. The standard is simple: <strong>who makes the best version of this?</strong> That's the only question that matters.</p>
         </div>
       </div>
     </section>
 
     <div class="walnut-divider--thick"></div>
 
-    <!-- MIND -->
-    <section class="pillar-section" id="mind">
-      <div class="pillar-section__inner">
-        <div class="pillar-section__header reveal">
-          <p class="pillar-section__eyebrow">Pillar One</p>
-          <h2 class="pillar-section__title">Mind</h2>
-        </div>
+    <section class="products-section">
+      <div class="container--wide">
         <div class="products-grid">
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/aeilus-journal.png" alt="The Aeilus Journal cover — For Men Becoming" />
-            </div>
+            <a class="product-card__image" href="https://amzn.to/3T2f6ct" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/aeilus-journal.jpg" alt="The Aeilus Journal cover — For Men Becoming" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Mind</p>
             <h3 class="product-card__name">The Aeilus Journal</h3>
             <p class="product-card__price">$13.99</p>
             <p class="product-card__note">Some things are better on paper. Five pillars built into the structure, sixteen weeks of daily prompts, and just enough guidance to get you writing without telling you what to think.</p>
             <a href="https://amzn.to/3T2f6ct" class="product-card__link" target="_blank" rel="noopener">Shop the Journal</a>
           </div>
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/seed-am02.png" alt="Seed AM-02 Energy + Focus dietary supplement" />
-            </div>
+            <a class="product-card__image" href="https://link.amazon/B07Qbioxp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/becoming-dusk.jpg" alt="Becoming 2027 journal, Dusk edition" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Mind</p>
+            <h3 class="product-card__name">Becoming 2027 — Dusk Edition</h3>
+            <p class="product-card__price">$19.99</p>
+            <p class="product-card__note">A daily resolution and affirmation journal. Set your goals, name what you&#x27;re leaving in 2026, and meet each day with an affirmation and space to write. Month-end check-ins keep you honest.</p>
+            <a href="https://link.amazon/B07Qbioxp" class="product-card__link" target="_blank" rel="noopener">Shop Dusk</a>
+          </div>
+          <div class="product-card reveal">
+            <a class="product-card__image" href="https://link.amazon/B0fIIPhJ8" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/becoming-dawn.jpg" alt="Becoming 2027 journal, Dawn edition" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Mind</p>
+            <h3 class="product-card__name">Becoming 2027 — Dawn Edition</h3>
+            <p class="product-card__price">$19.99</p>
+            <p class="product-card__note">The same journal in a lighter cover. Goals, a daily affirmation, room to write, and month-end check-ins on whether your actions are moving you closer.</p>
+            <a href="https://link.amazon/B0fIIPhJ8" class="product-card__link" target="_blank" rel="noopener">Shop Dawn</a>
+          </div>
+          <div class="product-card reveal">
+            <a class="product-card__image" href="https://link.amazon/B0aYl6uES" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/journal-13-week.jpg" alt="Cover of Aeilus: A Thirteen-Week Training &amp; Nutrition Journal" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Body</p>
+            <h3 class="product-card__name">Aeilus Thirteen-Week Training &amp; Nutrition Journal</h3>
+            <p class="product-card__price">$19.99</p>
+            <p class="product-card__note">A thirteen-week training and nutrition journal. One open spread a day: how you trained on one side, what you ate on the other. Each week opens with a review and a plan for the week ahead.</p>
+            <a href="https://link.amazon/B0aYl6uES" class="product-card__link" target="_blank" rel="noopener">Shop the Journal</a>
+          </div>
+          <div class="product-card reveal">
+            <a class="product-card__image" href="https://amzn.to/4wkhDx8" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/seed-am02.jpg" alt="Seed AM-02 Energy + Focus dietary supplement" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Mind</p>
             <h3 class="product-card__name">Seed AM-02 Energy + Focus</h3>
             <p class="product-card__price">$34.99</p>
             <p class="product-card__note">A caffeine-free nootropic built for fast-acting and sustained energy — up to six hours, no crash. Vegan, shelf-stable, one capsule a day.</p>
             <a href="https://amzn.to/4wkhDx8" class="product-card__link" target="_blank" rel="noopener">Shop Seed</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="walnut-divider"></div>
-
-    <!-- BODY -->
-    <section class="pillar-section" id="body">
-      <div class="pillar-section__inner">
-        <div class="pillar-section__header reveal">
-          <p class="pillar-section__eyebrow">Pillar Two</p>
-          <h2 class="pillar-section__title">Body</h2>
-        </div>
-        <div class="products-grid">
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/snap-heart-beets.png" alt="SNAP Heart Beets cardiovascular superfood powder" />
-            </div>
+            <a class="product-card__image" href="https://link.amazon/B0djrAZMD" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/lumi-aroma-set.jpg" alt="Lumi Luxury Aroma Set in Bamboo Forest — reed diffuser, wood-wick candle and room spray in a black gift box" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Mind</p>
+            <h3 class="product-card__name">Lumi Luxury Aroma Set — Bamboo Forest</h3>
+            <p class="product-card__price">$34.99</p>
+            <p class="product-card__note">I first caught this scent on a car dealership showroom floor. It was so calming I snapped a photo of the bottle so I could bring it home, and I&#x27;ve loved it since. A reed diffuser, a wood-wick candle and a room spray in one black box. Light the candle, put the phone down, and let the room tell you the day is over.</p>
+            <a href="https://link.amazon/B0djrAZMD" class="product-card__link" target="_blank" rel="noopener">Shop the Scent</a>
+          </div>
+          <div class="product-card reveal">
+            <a class="product-card__image" href="https://go.shopmy.us/p-69118712" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/snap-heart-beets.jpg" alt="SNAP Heart Beets cardiovascular superfood powder" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Body</p>
             <h3 class="product-card__name">SNAP Heart Beets</h3>
             <p class="product-card__price">$33.96</p>
             <p class="product-card__note">Beet root and pomegranate, built for cardiovascular health and blood flow. One scoop, mixed berry flavor, no excuse not to have it.</p>
             <a href="https://go.shopmy.us/p-69118712" class="product-card__link" target="_blank" rel="noopener">Shop SNAP</a>
           </div>
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/goruck-vest.png" alt="GORUCK Rucking Weighted Vest" />
-            </div>
+            <a class="product-card__image" href="https://amzn.to/4vkqY78" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/goruck-vest.jpg" alt="GORUCK Rucking Weighted Vest" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Body</p>
             <h3 class="product-card__name">GORUCK Rucking Weighted Vest</h3>
             <p class="product-card__price">$155.00</p>
-            <p class="product-card__note">Rucking's had a real moment lately, and it's not hype — loading a vest and walking is one of the simplest ways to build strength without a gym membership.</p>
+            <p class="product-card__note">Rucking&#x27;s had a real moment lately, and it&#x27;s not hype — loading a vest and walking is one of the simplest ways to build strength without a gym membership.</p>
             <a href="https://amzn.to/4vkqY78" class="product-card__link" target="_blank" rel="noopener">Shop GORUCK</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="walnut-divider"></div>
-
-    <!-- FUEL -->
-    <section class="pillar-section" id="fuel">
-      <div class="pillar-section__inner">
-        <div class="pillar-section__header reveal">
-          <p class="pillar-section__eyebrow">Pillar Three</p>
-          <h2 class="pillar-section__title">Fuel</h2>
-        </div>
-        <div class="products-grid">
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/ag1.png" alt="AG1 Daily Foundational Nutrition greens powder" />
-            </div>
+            <a class="product-card__image" href="https://amzn.to/4vRy4Be" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/ag1.jpg" alt="AG1 Daily Foundational Nutrition greens powder" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Fuel</p>
             <h3 class="product-card__name">AG1 Starter Kit</h3>
             <p class="product-card__price">$109.99</p>
-            <p class="product-card__note">Daily foundational nutrition, greens powder, shaker and scoop included. Not a replacement for eating well — a floor under the days you don't.</p>
+            <p class="product-card__note">Daily foundational nutrition, greens powder, shaker and scoop included. Not a replacement for eating well — a floor under the days you don&#x27;t.</p>
             <a href="https://amzn.to/4vRy4Be" class="product-card__link" target="_blank" rel="noopener">Shop AG1</a>
           </div>
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/lodge-skillet.png" alt="Lodge Seasoned Cast Iron Skillet 12 inch" />
-            </div>
-            <h3 class="product-card__name">Lodge Seasoned Cast Iron Skillet, 12"</h3>
+            <a class="product-card__image" href="https://amzn.to/4p7zS6n" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/lodge-skillet.jpg" alt="Lodge Seasoned Cast Iron Skillet 12 inch" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Fuel</p>
+            <h3 class="product-card__name">Lodge Seasoned Cast Iron Skillet, 12&quot;</h3>
             <p class="product-card__price">Under $50</p>
             <p class="product-card__note">No matter which cast iron you choose, this is a must-have. Bacon and eggs in the morning, a hearty steak at night — one pan, does both.</p>
             <a href="https://amzn.to/4p7zS6n" class="product-card__link" target="_blank" rel="noopener">Shop Lodge</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="walnut-divider"></div>
-
-    <!-- KNOWLEDGE -->
-    <section class="pillar-section" id="knowledge">
-      <div class="pillar-section__inner">
-        <div class="pillar-section__header reveal">
-          <p class="pillar-section__eyebrow">Pillar Four</p>
-          <h2 class="pillar-section__title">Knowledge</h2>
-        </div>
-        <div class="products-grid">
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/atomic-habits.png" alt="Atomic Habits by James Clear" />
-            </div>
+            <a class="product-card__image" href="https://amzn.to/44NOdM1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/atomic-habits.jpg" alt="Atomic Habits by James Clear" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Knowledge</p>
             <h3 class="product-card__name">Atomic Habits</h3>
             <p class="product-card__price">$18.00</p>
             <p class="product-card__note">The one everyone recommends, and the one that actually holds up. Small, consistent changes over willpower.</p>
             <a href="https://amzn.to/44NOdM1" class="product-card__link" target="_blank" rel="noopener">Shop the Book</a>
           </div>
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/atlas-of-the-heart.png" alt="Atlas of the Heart by Brené Brown" />
-            </div>
+            <a class="product-card__image" href="https://amzn.to/4fkDwGS" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/atlas-of-the-heart.jpg" alt="Atlas of the Heart by Brené Brown" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Knowledge</p>
             <h3 class="product-card__name">Atlas of the Heart</h3>
             <p class="product-card__price">$13.65</p>
             <p class="product-card__note">Emotional vocabulary most of us were never taught. Goes further than most self-improvement books bother to.</p>
             <a href="https://amzn.to/4fkDwGS" class="product-card__link" target="_blank" rel="noopener">Shop the Book</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="walnut-divider"></div>
-
-    <!-- CONNECTION -->
-    <section class="pillar-section" id="connection">
-      <div class="pillar-section__inner">
-        <div class="pillar-section__header reveal">
-          <p class="pillar-section__eyebrow">Pillar Five</p>
-          <h2 class="pillar-section__title">Connection</h2>
-        </div>
-        <div class="products-grid">
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/connect-cards.png" alt="Connect Cards: Get to Know You Edition" />
-            </div>
+            <a class="product-card__image" href="https://amzn.to/3SKc6S1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/connect-cards.jpg" alt="Connect Cards: Get to Know You Edition" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Connection</p>
             <h3 class="product-card__name">Connect Cards: Get to Know You</h3>
             <p class="product-card__price">$25.00</p>
             <p class="product-card__note">100 questions built to break the ice and spark real conversation — with a partner, friends, or family. Simple, and it works.</p>
             <a href="https://amzn.to/3SKc6S1" class="product-card__link" target="_blank" rel="noopener">Shop Connect Cards</a>
           </div>
           <div class="product-card reveal">
-            <div class="product-card__image">
-              <img src="images/tecovas-weekender.png" alt="Tecovas Bartlett Large Weekender in cognac leather" />
-            </div>
+            <a class="product-card__image" href="https://go.shopmy.us/p-68589366" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="images/cards/tecovas-weekender.jpg" alt="Tecovas Bartlett Large Weekender in cognac leather" loading="lazy" />
+            </a>
+            <p class="product-card__pillar">Connection</p>
             <h3 class="product-card__name">Tecovas Bartlett Large Weekender</h3>
             <p class="product-card__price">$645.00</p>
-            <p class="product-card__note">I actually own the medium — bought it for $400, and it's held its value every year I've had it. The large shown here follows the same cowhide, same construction. Either size is the kind of bag you own for the next twenty years.</p>
+            <p class="product-card__note">I actually own the medium — bought it for $400, and it&#x27;s held its value every year I&#x27;ve had it. The large shown here follows the same cowhide, same construction. Either size is the kind of bag you own for the next twenty years.</p>
             <a href="https://go.shopmy.us/p-68589366" class="product-card__link" target="_blank" rel="noopener">Shop Tecovas</a>
           </div>
         </div>
       </div>
     </section>
-
-    <div class="walnut-divider"></div>
 
   </main>
 
