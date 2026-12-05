@@ -66,8 +66,10 @@
     .products-section { padding: var(--spacing-lg) 0 var(--spacing-xl); }
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--spacing-lg) 2rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-lg) 2.5rem;
+      max-width: 1120px;
+      margin: 0 auto;
     }
     .product-card__pillar { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--dune-dark); font-weight: 600; margin-bottom: 0.5rem; }
 
@@ -137,9 +139,6 @@
     .product-card__link:hover { opacity: 0.65; }
 
 
-    @media (max-width: 900px) {
-      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
     @media (max-width: 640px) {
       .products-grid { grid-template-columns: 1fr; }
     }
@@ -193,7 +192,7 @@
     <div class="walnut-divider--thick"></div>
 
     <section class="products-section">
-      <div class="container--wide">
+      <div class="container--wide" style="max-width: 1180px;">
         <div class="products-grid">
           <div class="product-card reveal">
             <a class="product-card__image" href="https://amzn.to/3T2f6ct" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
