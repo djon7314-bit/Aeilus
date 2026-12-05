@@ -21,12 +21,17 @@
       line-height: 1.95;
       margin-top: var(--spacing-md);
       padding: var(--spacing-md);
-      background: var(--moon-light);
-      border-left: 4px solid var(--dune-dark);
-      box-shadow: 0 2px 12px rgba(74,37,16,0.07);
+      color: #E3D3BE;
+      background: linear-gradient(160deg, var(--earth) 0%, #3a1d0c 100%);
+      border-left: 4px solid var(--dune);
+      border-radius: 0 6px 6px 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 18px rgba(44,26,14,0.18);
       text-align: left;
+      position: relative;
+      overflow: hidden;
     }
-    .essentials-intro__note strong { color: var(--text); font-weight: 500; }
+    .essentials-intro__note::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.08), transparent 40%); pointer-events: none; }
+    .essentials-intro__note strong { color: var(--moon-light); font-weight: 500; }
 
     /* === PILLAR SECTION === */
     .pillar-section {
@@ -181,7 +186,7 @@
   <main>
 
     <!-- PAGE HEADER -->
-    <section style="padding-top: var(--spacing-xl); padding-bottom: 0;">
+    <section style="padding-top: 0; padding-bottom: 0;">
       <div class="essentials-intro reveal">
         <p class="section-label">Curated, Not Cataloged</p>
         <h1 class="section-title">The Essentials</h1>
@@ -210,6 +215,24 @@
             <p class="product-card__price">$13.99</p>
             <p class="product-card__note">Some things are better on paper. Five pillars built into the structure, sixteen weeks of daily prompts, and just enough guidance to get you writing without telling you what to think.</p>
             <a href="https://amzn.to/3T2f6ct" class="product-card__link" target="_blank" rel="noopener">Shop the Journal</a>
+          </div>
+          <div class="product-card reveal">
+            <div class="product-card__image">
+              <img src="images/cards/becoming-dusk.jpg" alt="Becoming 2027 journal, Dusk edition" loading="lazy" />
+            </div>
+            <h3 class="product-card__name">Becoming 2027 — Dusk Edition</h3>
+            <p class="product-card__price">$19.99</p>
+            <p class="product-card__note">A daily resolution and affirmation journal. Set your goals, name what you're leaving in 2026, and meet each day with an affirmation and space to write. Month-end check-ins keep you honest.</p>
+            <a href="https://link.amazon/B07Qbioxp" class="product-card__link" target="_blank" rel="noopener">Shop Dusk</a>
+          </div>
+          <div class="product-card reveal">
+            <div class="product-card__image">
+              <img src="images/cards/becoming-dawn.jpg" alt="Becoming 2027 journal, Dawn edition" loading="lazy" />
+            </div>
+            <h3 class="product-card__name">Becoming 2027 — Dawn Edition</h3>
+            <p class="product-card__price">$19.99</p>
+            <p class="product-card__note">The same journal in a lighter cover. Goals, a daily affirmation, room to write, and month-end check-ins on whether your actions are moving you closer.</p>
+            <a href="https://link.amazon/B0fIIPhJ8" class="product-card__link" target="_blank" rel="noopener">Shop Dawn</a>
           </div>
           <div class="product-card reveal">
             <div class="product-card__image">
@@ -247,6 +270,17 @@
           <h2 class="pillar-section__title">Body</h2>
         </div>
         <div class="products-grid">
+          <div class="product-card product-card--wide reveal">
+            <div class="product-card__image">
+              <img src="images/cards/journal-13-week.jpg" alt="Cover of Aeilus: A Thirteen-Week Training &amp; Nutrition Journal" loading="lazy" />
+            </div>
+            <div class="product-card__body">
+            <h3 class="product-card__name">Aeilus Thirteen-Week Training &amp; Nutrition Journal</h3>
+            <p class="product-card__price">$19.99</p>
+            <p class="product-card__note">A thirteen-week training and nutrition journal. One open spread a day: how you trained on one side, what you ate on the other. Each week opens with a review and a plan for the week ahead.</p>
+            <a href="https://link.amazon/B0aYl6uES" class="product-card__link" target="_blank" rel="noopener">Shop the Journal</a>
+            </div>
+          </div>
           <div class="product-card reveal">
             <div class="product-card__image">
               <img src="images/cards/snap-heart-beets.jpg" alt="SNAP Heart Beets cardiovascular superfood powder" />
