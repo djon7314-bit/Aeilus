@@ -149,6 +149,20 @@
     .product-card__link:hover { opacity: 0.65; }
     .product-card__pair { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin: -0.5rem 0 var(--spacing-md); }
     .product-card__pair a { color: var(--espresso); border-bottom: 1px solid var(--dune); }
+    .product-card--wide { grid-column: 1 / -1; }
+    @media (min-width: 641px) {
+      .product-card--wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; align-content: center; }
+      .product-card--wide { grid-template-rows: 1fr repeat(5, auto) 1fr; }
+      .product-card--wide .product-card__image { grid-row: 1 / -1; margin-bottom: 0; }
+      .product-card--wide .product-card__pillar { grid-row: 2; }
+      .product-card--wide .product-card__name { grid-row: 3; }
+      .product-card--wide .product-card__price { grid-row: 4; }
+      .product-card--wide .product-card__note { grid-row: 5; }
+      .product-card--wide .product-card__link { grid-row: 6; }
+      .product-card--wide .product-card__note { flex-grow: 0; }
+      .product-card--wide > :not(.product-card__image) { grid-column: 2; }
+      .product-card--wide .product-card__link { justify-self: start; align-self: start; }
+    }
     .library-group { max-width: 1120px; margin: 0 auto var(--spacing-lg); text-align: center; }
     .library-group:not(:first-child) { margin-top: var(--spacing-xl); }
 
@@ -249,7 +263,7 @@
             <p class="product-card__note">The same journal in a lighter cover. Goals, a daily affirmation, room to write, and month-end check-ins on whether your actions are moving you closer.</p>
             <a href="https://link.amazon/B0fIIPhJ8" class="product-card__link" target="_blank" rel="noopener">Shop Dawn</a>
           </div>
-          <div class="product-card reveal">
+          <div class="product-card product-card--wide reveal">
             <a class="product-card__image" href="https://link.amazon/B0aYl6uES" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="images/cards/journal-13-week.jpg" alt="Cover of Aeilus: A Thirteen-Week Training &amp; Nutrition Journal" loading="lazy" />
             </a>
