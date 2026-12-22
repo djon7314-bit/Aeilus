@@ -787,11 +787,12 @@ footer::before {
 
   /* Hide left/right link groups, show hamburger instead */
   .nav-left, .nav-right { display: none; }
-  .nav-center { padding: 0; flex: 1; }
+  .nav-center { padding: 0; grid-column: 2; }
   .nav-logo { font-size: 1.3rem; }
   .nav-tagline { font-size: 0.5rem; }
 
   .nav-hamburger {
+    grid-column: 3; justify-self: end;
     display: flex;
     flex-direction: column;
     gap: 4px;
