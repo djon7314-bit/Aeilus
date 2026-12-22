@@ -451,6 +451,13 @@
       <div class="intro-tagline">For Men Becoming</div>
     </div>
   </div>
+  <script>
+    // Show the intro once per visit; skip it on later home page loads
+    try {
+      if (sessionStorage.getItem('aeilus-intro-seen')) document.getElementById('intro-screen').remove();
+      else sessionStorage.setItem('aeilus-intro-seen', '1');
+    } catch (e) {}
+  </script>
 
   <!-- NAV -->
         <nav>
@@ -808,6 +815,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

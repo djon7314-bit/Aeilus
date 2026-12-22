@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     clearTimeout(safetyTimer);
     if (nav) nav.classList.add('instant');
+    document.querySelectorAll('.entry-reveal').forEach(el => el.classList.add('visible'));
   }
 });
 
