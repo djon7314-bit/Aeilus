@@ -146,3 +146,5 @@
 .pl .gd .end{background:var(--esp);color:var(--light);text-align:center}
 .pl .gd .end a{color:var(--dunelt)}
 .pl [id]{scroll-margin-top:90px}
+.pl .hub .go{display:inline-block;margin-top:16px;background:var(--dune);color:var(--esp);font-size:1rem;font-weight:600;padding:10px 20px;transition:background .3s}
+.pl .hub a:hover .go,.pl .hub a:focus-visible .go{background:var(--light)}
