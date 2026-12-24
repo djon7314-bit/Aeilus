@@ -376,6 +376,12 @@
 
     /* Featured */
     .lp-featured { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 520px; background: var(--espresso); }
+    .lp-double { padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--dune-dark); }
+    .lp-double .lp-featured { grid-template-columns: minmax(0, 1fr); grid-template-rows: 400px 1fr; min-height: 0; }
+    .lp-double .lp-featured__body { padding: clamp(32px, 4vw, 60px); justify-content: flex-start; }
+    .lp-double .lp-featured__title { font-size: clamp(1.7rem, 2.7vw, 2.3rem); line-height: 1.15; }
+    .lp-double .btn { margin-top: auto; }
+    @media (max-width: 760px) { .lp-double { grid-template-columns: minmax(0, 1fr); } .lp-double .lp-featured { grid-template-rows: 300px auto; } .lp-double .lp-featured__image { min-height: 300px; } }
     .lp-featured__image { filter: grayscale(100%); background-size: cover; background-position: center 30%; min-height: 360px; }
     .lp-featured__body { position: relative; padding: clamp(40px, 6vw, 88px); display: flex; flex-direction: column; justify-content: center; color: var(--moon); background: linear-gradient(160deg, var(--espresso) 0%, var(--earth) 100%); }
     .lp-featured__body::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0.06), transparent 35%); pointer-events: none; }
@@ -508,15 +514,26 @@
       </div>
     </section>
 
-    <!-- FEATURED ARTICLE -->
-    <section class="lp-featured" aria-label="Featured article">
-      <div class="lp-featured__image" style="background-image:url('images/longest-night-featured.jpg'); background-position: center 72%;"></div>
-      <div class="lp-featured__body">
-        <p class="lp-kicker">Featured &middot; Mind</p>
-        <h2 class="lp-featured__title">Even the Longest Night Ends in Morning</h2>
-        <p class="lp-featured__dek">For anyone in a hard season. You don't have to feel the light yet for it to be on its way. On doing the work, and why the only way over is through.</p>
-        <a href="article-longest-night.html" class="btn btn--copper">Read the Article</a>
-      </div>
+    <!-- DOUBLE FEATURE -->
+    <section class="lp-double" aria-label="This week's double feature">
+      <article class="lp-featured">
+        <div class="lp-featured__image" role="img" aria-label="A young boy standing alone in shadow, seen from behind" style="background-image:url('images/article-believe-justin-timberlake-phone.jpg'); background-position: center 2%;"></div>
+        <div class="lp-featured__body">
+          <p class="lp-kicker">Double Feature &middot; Connection</p>
+          <h2 class="lp-featured__title">I Believe Justin Timberlake. "Believe Victims" Includes Men.</h2>
+          <p class="lp-featured__dek">He says he was abused at three years old, and people made fun of him for it. On the double standard, and why so many men never say a word.</p>
+          <a href="article-believe-justin-timberlake.html" class="btn btn--copper">Read the Article</a>
+        </div>
+      </article>
+      <article class="lp-featured">
+        <div class="lp-featured__image" style="background-image:url('images/longest-night-featured.jpg'); background-position: center 72%;"></div>
+        <div class="lp-featured__body">
+          <p class="lp-kicker">Double Feature &middot; Mind</p>
+          <h2 class="lp-featured__title">Even the Longest Night Ends in Morning</h2>
+          <p class="lp-featured__dek">For anyone in a hard season. You don't have to feel the light yet for it to be on its way. On doing the work, and why the only way over is through.</p>
+          <a href="article-longest-night.html" class="btn btn--copper">Read the Article</a>
+        </div>
+      </article>
     </section>
 
     <!-- READ IT. LIVE IT. — articles paired with what we make -->
